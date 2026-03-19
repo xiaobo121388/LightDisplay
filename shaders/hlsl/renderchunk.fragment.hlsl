@@ -637,7 +637,13 @@ float3 mlight=TEXTURE_1.Sample(TextureSampler1, PSInput.uv1).rgb;
 
 #ifdef LIGHT_OVERLAY
         if (isRedstoneDust == false) {
-            cp.x = cp.x - 0.13;
+         const float2 lightCpCenter = float2(0.4, 0.5);
+         const float lightCpScale = 0.8;
+         float2 lightCpBase = cp.xz;
+         cp.x = ((lightCpBase.x - 0.13) - lightCpCenter.x) * lightCpScale +
+             lightCpCenter.x;
+         cp.z = (lightCpBase.y - lightCpCenter.y) * lightCpScale +
+             lightCpCenter.y;
             // x
             if (PSInput.uv1.x == 0) {
                 if ((cp.x <= 0.2 + 0.15 && cp.x >= 0.1 + 0.15 && cp.z <= 0.75 &&
@@ -873,8 +879,12 @@ float3 mlight=TEXTURE_1.Sample(TextureSampler1, PSInput.uv1).rgb;
                 }
             }
 
-            cp.x = cp.x * 2 + 0.55;
-            cp.z = cp.z * 2 - 0.25;
+            cp.x = ((lightCpBase.x * 2.0 + 0.29) - lightCpCenter.x) *
+                       lightCpScale +
+                   lightCpCenter.x;
+            cp.z = ((lightCpBase.y * 2.0 - 0.25) - lightCpCenter.y) *
+                       lightCpScale +
+                   lightCpCenter.y;
             // y
             if (PSInput.uv1.y == 0) {
                 if ((cp.x <= 0.2 + 0.15 && cp.x >= 0.1 + 0.15 && cp.z <= 0.75 &&
