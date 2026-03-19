@@ -1,27 +1,27 @@
 {
     "format_version": 2,
     "header": {
-        "description": "made by OEOTYAN",
-        "name": "some useless shaders",
-        "uuid": "112fb3bb-8332-4e98-97bc-9ef34d040218",
+        "description": "",
+        "name": "lightdisplay",
+        "uuid": "7357fb8c-2331-4e71-9c0b-c63976b2ae2e",
         "version": [
-            1,
+            2,
             9,
             0
         ],
         "min_engine_version": [
             1,
-            13,
+            18,
             0
         ]
     },
     "modules": [
         {
-            "description": "made by OEOTYAN",
+            "description": "",
             "type": "resources",
-            "uuid": "d99a64b7-d038-4b37-afea-83f1d0904b08",
+            "uuid": "b897e22b-2dc0-4867-928e-9dd680d29d30",
             "version": [
-                1,
+                2,
                 9,
                 0
             ]
